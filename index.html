@@ -128,6 +128,9 @@ if(rows.length){const g=rows.filter(x=>x.f===rows[0].f),r=g[0],n=g.map(x=>x.name
 $('next').style.display='';$('nextName').replaceChildren(...n.map(x=>el('li',x)));
 $('nextWhen').textContent=(r.f===0?(pl?'Cumplen hoy':'Cumple hoy'):r.f===1?(pl?'Cumplen mañana':'Cumple mañana'):(pl?'Cumplen':'Cumple')+' en '+r.f+' días')+' · '+Number(r.md.slice(3))+' de '+MES[Number(r.md.slice(0,2))-1]}else $('next').style.display='none'})();
 /* galerías */
+const numberedPhotos=D.m.filter(x=>x.type==='image').sort((a,b)=>b.ts-a.ts);
+numberedPhotos.forEach((x,i)=>{x.src=String(i+2)+'.jpg'});
+D.m.push({k:'mnumbered86',src:'86.jpg',type:'image',name:'Foto 86',cap:'',gal:'',ts:Math.min(...D.m.map(x=>x.ts))-1});
 const OV=D.ov;
 const FS=[...document.querySelectorAll('#gal figure:not(.dyn)')];
 FS.forEach((f,i)=>{f.dataset.k='s'+i;if(D.hid.includes(f.querySelector('img').alt))f.style.display='none'});
