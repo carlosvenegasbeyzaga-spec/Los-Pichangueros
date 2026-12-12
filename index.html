@@ -158,4 +158,16 @@ lb.onclick=()=>lb.classList.remove('on');
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 </script><script>
 document.getElementById('gal').prepend(mk({k:'mnumbered1',src:'1.jpg',type:'image',name:'Foto 1',cap:'',gal:'',ts:0}));
+</script><script>
+(()=>{
+  const removedKey='m3sckrb5kka94yi8nzd54';
+  document.querySelector(`#gal figure[data-k="${removedKey}"],#gal2 figure[data-k="${removedKey}"]`)?.remove();
+  document.querySelectorAll('#gal figure.dyn img,#gal2 figure.dyn img').forEach(image=>{
+    const match=image.getAttribute('src')?.match(/^(\d+)\.jpg$/);
+    if(match){
+      const number=Number(match[1]);
+      if(number>=68&&number<=84) image.src=`${number+1}.jpg`;
+    }
+  });
+})();
 </script></body></html>
