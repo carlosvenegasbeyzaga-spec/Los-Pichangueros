@@ -144,6 +144,7 @@ D.m.push({k:'mnumbered86',src:'86.jpg',type:'image',name:'Foto 86',cap:'',gal:''
 // These files use their uploaded names, so keep them after numbered-photo remapping.
 const cierreTs=Date.now();
 D.m.push(...['IMG-20261213-WA0005.jpg','IMG-20261213-WA0007.jpg','IMG-20261213-WA0008.jpg','IMG-20261213-WA0009.jpg','IMG-20261213-WA0011.jpg','IMG-20261213-WA0012.jpg','IMG-20261213-WA0013.jpg','IMG-20261213-WA0014.jpg'].map((src,i)=>({k:'gmail-upload-'+i,src,type:'image',name:'Foto cierre 2026 '+(i+1),cap:'',gal:'cierre',ts:cierreTs+i})),{k:'gmail-video-10',src:'VID-20261213-WA0010.mp4',type:'video',name:'Video cierre 2026 2',cap:'',gal:'cierre',ts:cierreTs+9},{k:'video-000522',src:'VID_20261213_000522.mp4',type:'video',name:'Video 2026 000522',cap:'',gal:'',ts:cierreTs+11});
+D.m=D.m.filter(x=>x.k!=='mvid1');
 const OV=D.ov;
 const FS=[...document.querySelectorAll('#gal figure:not(.dyn)')];
 FS.forEach((f,i)=>{f.dataset.k='s'+i;if(D.hid.includes(f.querySelector('img').alt))f.style.display='none'});
