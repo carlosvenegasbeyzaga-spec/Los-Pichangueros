@@ -143,15 +143,15 @@ numberedPhotos.forEach((x,i)=>{x.src=numberedPhotoFiles[i]});
 D.m.push({k:'mnumbered86',src:'86.jpg',type:'image',name:'Foto 86',cap:'',gal:'',ts:Math.min(...D.m.map(x=>x.ts))-1});
 // These files use their uploaded names, so keep them after numbered-photo remapping.
 const cierreTs=Date.now();
-const photo69Stickers=D.ov.m2qzz359l7faz2wgkwiuq.st;
-if(photo69Stickers)D.ov.m2qzz359l7faz2wgkwiuq.st=photo69Stickers.filter(s=>!['⚽','👮‍♂️'].includes(s.v));
+const photo66Stickers=D.ov.m2qzz359l7faz2wgkwiuq.st;
+if(photo66Stickers)D.ov.m2qzz359l7faz2wgkwiuq.st=photo66Stickers.filter(s=>!['⚽','😂','👮‍♂️'].includes(s.v));
 delete D.ov.m2b25f743vm8p369va9tp.t;
 const OV=D.ov;
 const FS=[...document.querySelectorAll('#gal figure:not(.dyn)')];
 FS.forEach((f,i)=>{f.dataset.k='s'+i;if(D.hid.includes(f.querySelector('img').alt))f.style.display='none'});
 function mk(x){const f=el('figure',null,'dyn');f.dataset.k=x.k;
 if(x.type==='video'){const v=el('video');v.src=x.src+'#t=0.1';v.controls=true;v.preload='metadata';v.playsInline=true;v.setAttribute('playsinline','');f.append(v)}
-else{const i=el('img');i.src=x.src;i.alt=x.name||'Foto';i.loading='lazy';f.append(i)}
+else{const i=el('img');i.src=x.src;i.alt=x.name||'Foto';i.loading=x.src==='39.jpg'?'eager':'lazy';f.append(i)}
 if(x.cap&&x.type!=='video')f.append(el('figcaption',x.cap));return f}
 D.m.slice().sort((a,b)=>a.ts-b.ts).forEach(x=>{(x.gal==='cierre'?$('gal-cierre'):x.gal==='risa'?$('gal2'):x.type==='video'?$('gal3'):$('gal')).prepend(mk(x))});
 /* texto y figuras sobre las fotos */
