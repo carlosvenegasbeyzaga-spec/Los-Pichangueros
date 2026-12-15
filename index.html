@@ -150,6 +150,8 @@ const numberedPhotos=D.m.filter(x=>x.type==='image'&&x.k!=='m3sckrb5kka94yi8nzd5
 const numberedPhotoFiles=[...Array.from({length:77},(_,i)=>`${i+2}.jpg`),...Array.from({length:6},(_,i)=>`${i+80}.jpg`)];
 if(numberedPhotos.length!==numberedPhotoFiles.length)throw new Error('Numbered photo manifest does not match the repository files');
 numberedPhotos.forEach((x,i)=>{x.src=numberedPhotoFiles[i]});
+const photo53=numberedPhotos[numberedPhotoFiles.indexOf('53.jpg')];
+if(photo53&&D.ov[photo53.k])delete D.ov[photo53.k].t;
 D.m.push({k:'mnumbered86',src:'86.jpg',type:'image',name:'Foto 86',cap:'',gal:'',ts:Math.min(...D.m.map(x=>x.ts))-1});
 // These files use their uploaded names, so keep them after numbered-photo remapping.
 const cierreTs=Date.now();
